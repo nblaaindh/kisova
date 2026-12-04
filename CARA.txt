@@ -1,0 +1,6 @@
+Cara memasang teks penuh novel milik umum:
+1. Unduh teks (Plain Text UTF-8) dari Project Gutenberg: Frankenstein (Mary Shelley) dan The Hound of the Baskervilles (Arthur Conan Doyle).
+2. Hapus bagian kepala dan ekor Gutenberg, sisakan isi novel saja. Pastikan tiap bab diawali baris seperti "CHAPTER 1." atau "Chapter 1" (atau "Letter 1").
+3. Simpan sebagai isi/frankenstein.txt dan isi/hound-baskervilles.txt.
+4. Buka situs lewat Live Server (bukan klik dua kali file HTML) agar file teks bisa dibaca.
+Jika file tidak ada, ruang baca otomatis memakai ringkasan.

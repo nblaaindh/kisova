@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kisova — Modern Novel Website</title>
+<meta name="description" content="Website novel digital yang mudah dipindai: temukan, pahami, lalu mulai membaca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=EB+Garamond:wght@400;500&family=Quicksand:wght@500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Merriweather:wght@400;700&family=Playfair+Display:wght@400;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.getItem("ks"))document.documentElement.classList.add("nosplash")}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5e1a3b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash__mark">K</div><div class="splash__name">Kisova</div><div class="splash__bar"><i></i></div></div>
+<a class="skip" href="#utama">Lewati ke konten utama</a>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar__in">
+    <a href="#beranda" class="brand" aria-label="Kisova, ke beranda">
+      <span class="brand__mark" aria-hidden="true">K</span>
+      <span class="brand__name">Kisova</span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#rekomendasi">Rekomendasi</a>
+      <a href="#perpustakaan">Perpustakaan</a>
+      <a href="#genre">Genre</a>
+      <a href="#pribadi">Cerita Pribadi</a>
+    </nav>
+    <div class="topbar__tools">
+      <button class="icon-btn" id="premiumBtn" type="button" aria-label="Paket Premium" title="Paket Premium"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zm2.5 13h13v2h-13z"/></svg></button>
+      <button class="icon-btn" id="tulisBtn" type="button" aria-label="Tulis cerita" title="Tulis cerita"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+      <button class="icon-btn notif-btn" id="notifBtn" type="button" aria-label="Notifikasi" title="Notifikasi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge-n" id="notifBadge" hidden>0</span></button>
+      <button class="avatar-btn" id="profilBtn" type="button" aria-label="Buka profil" title="Profil"><span id="avatarMini">K</span></button>
+      <button class="icon-btn" id="themeToggle" aria-label="Ganti mode gelap/terang" title="Mode gelap/terang">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="utama">
+  <!-- BERANDA: satu rekomendasi utama memimpin perhatian -->
+  <section class="hero" id="beranda" data-page="beranda" aria-labelledby="heroJudul">
+    <button class="hero__nav hero__nav--prev" id="heroPrev" type="button" aria-label="Novel sebelumnya">‹</button>
+    <button class="hero__nav hero__nav--next" id="heroNext" type="button" aria-label="Novel berikutnya">›</button>
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <p class="eyebrow">Pilihan minggu ini</p>
+        <h1 id="heroJudul">Temukan cerita yang<br>pas buat harimu.</h1>
+        <p class="lead" id="heroSinopsis"></p>
+        <div class="hero__meta" id="heroMeta"></div>
+        <div class="hero__cta">
+          <button class="btn btn--gold" id="heroBaca">Mulai Membaca</button>
+          <button class="btn btn--ghost" id="heroDetail">Lihat detail</button>
+        </div>
+        <div class="hero__dots" id="heroDots" role="group" aria-label="Pilih novel pilihan"></div>
+        <div id="lanjutBox" class="lanjut" hidden></div>
+      </div>
+      <div class="hero__cover" id="heroCover" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- PILIHAN: kategori populer -->
+  <section class="section wrap" data-page="beranda" aria-labelledby="kategoriJudul">
+    <div class="section__head">
+      <p class="eyebrow eyebrow--dark">Pilihan</p>
+      <h2 id="kategoriJudul">Mau baca yang mana hari ini?</h2>
+    </div>
+    <div class="chips" id="kategoriChips" role="list"></div>
+  </section>
+
+  <!-- TOP 10 -->
+  <section class="section wrap" id="top10" data-page="beranda" aria-labelledby="topJudul">
+    <div class="section__head">
+      <p class="eyebrow eyebrow--dark">Peringkat</p>
+      <h2 id="topJudul">Top 10 minggu ini</h2>
+    </div>
+    <ol class="top10" id="top10List"></ol>
+  </section>
+
+  <!-- REKOMENDASI -->
+  <section class="section wrap" id="rekomendasi" data-page="rekomendasi" aria-labelledby="rekJudul">
+    <div class="section__head">
+      <p class="eyebrow eyebrow--dark">Rekomendasi</p>
+      <h2 id="rekJudul">Paling banyak dibaca</h2>
+      <p class="sub">Semua novel, diurutkan dari yang paling banyak dibaca.</p>
+    </div>
+    <div class="grid" id="rail"></div>
+  </section>
+
+  <!-- PERPUSTAKAAN -->
+  <section class="section wrap" id="perpustakaan" data-page="perpustakaan" aria-labelledby="pustakaJudul">
+    <div class="section__head">
+      <p class="eyebrow eyebrow--dark">Koleksimu</p>
+      <h2 id="pustakaJudul">Perpustakaan</h2>
+      <p class="sub" id="pustakaSub"></p>
+    </div>
+    <div class="stats" id="stats" aria-label="Statistik bacaanmu"></div>
+    <div class="tabs daftartabs" id="daftarTabs" role="group" aria-label="Daftar bacaan"></div>
+    <div class="grid" id="pustaka"></div>
+    <p class="empty" id="pustakaKosong">Belum ada novel di perpustakaan. Buka detail novel lalu tekan “+ Perpustakaan”.</p>
+  </section>
+
+  <section class="section wrap" data-page="perpustakaan" aria-labelledby="saranJudul">
+    <div class="section__head">
+      <p class="eyebrow eyebrow--dark">Untukmu</p>
+      <h2 id="saranJudul">Mungkin kamu suka</h2>
+      <p class="sub">Novel berating tinggi yang belum ada di perpustakaanmu.</p>
+    </div>
+    <div class="grid" id="saranPustaka"></div>
+  </section>
+
+  <!-- CERITA PRIBADI -->
+  <section class="spot" id="pribadi" data-page="pribadi" aria-labelledby="pribadiJudul">
+    <div class="wrap spot__in">
+      <div class="spot__cover" id="spotCover" aria-hidden="true"></div>
+      <div class="spot__text">
+        <p class="eyebrow">Kisah nyata dari hati</p>
+        <h2 id="pribadiJudul">Sebelum kamu, ada luka yang harus selesai dulu.</h2>
+        <p id="spotSinopsis"></p>
+        <button class="btn btn--gold" id="spotBtn">Baca dari prolognya</button>
+        <button class="btn btn--ghost-d" id="spotEdit" type="button" hidden>Edit ceritaku</button>
+        <p class="spot__penulis" id="spotPenulis" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" data-page="pribadi" aria-labelledby="serupaJudul">
+    <div class="section__head">
+      <p class="eyebrow eyebrow--dark">Bacaan serupa</p>
+      <h2 id="serupaJudul">Kalau kamu suka kisah ini</h2>
+      <p class="sub">Romansa dan drama dengan rating terbaik.</p>
+    </div>
+    <div class="grid" id="serupa"></div>
+  </section>
+
+  <!-- EKSPLORASI GENRE -->
+  <section class="section wrap" id="genre" data-page="genre" aria-labelledby="genreJudul">
+    <div class="section__head">
+      <p class="eyebrow eyebrow--dark">Eksplorasi</p>
+      <h2 id="genreJudul">Jelajahi berdasarkan genre</h2>
+    </div>
+    <div class="filters">
+      <label class="search">
+        <span class="sr">Cari judul atau penulis</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="cari" placeholder="Cari judul atau penulis…" autocomplete="off">
+      </label>
+      <div class="tabs" id="genreTabs" role="tablist" aria-label="Filter genre"></div>
+      <div class="filters__row">
+        <div class="tabs" id="asalTabs" role="group" aria-label="Filter asal dan era"></div>
+        <label class="sortsel">Urutkan
+          <select id="urut">
+            <option value="default">Bawaan</option><option value="rating">Rating tertinggi</option><option value="az">Judul A–Z</option><option value="baru">Terbit terbaru</option><option value="lama">Terbit terlama</option><option value="bab">Paling banyak bagian</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="count" id="hitung" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="kosong" hidden>Belum ada novel yang cocok. Coba kata kunci atau genre lain.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <strong>Kisova</strong>
+    <span>Tugas Desain Web · MI.25.R1 · Manajemen Informatika</span>
+    <span>Dosen: Raja Anan Nasution, S.Kom., M.Kom</span>
+  </div>
+</footer>
+
+<!-- DETAIL: menjawab pertanyaan pembaca -->
+<dialog id="detail" aria-labelledby="dJudul">
+  <div class="detail">
+    <button class="close" id="dTutup" aria-label="Tutup detail"><svg class="ik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="detail__cover" id="dCover" aria-hidden="true"></div>
+    <div class="detail__body">
+      <p class="eyebrow eyebrow--dark" id="dGenre"></p>
+      <h2 id="dJudul"></h2>
+      <p class="detail__author" id="dPenulis"></p>
+      <div class="facts" id="dFakta"></div>
+      <div class="tags" id="dTag"></div>
+      <h3>Sinopsis</h3>
+      <p class="detail__syn" id="dSinopsis"></p>
+      <h3 class="rt__h">Ratingmu</h3>
+      <div class="stars" id="dBintang" role="radiogroup" aria-label="Beri rating"></div>
+      <textarea class="ulasan" id="dUlasan" rows="2" maxlength="300" placeholder="Tulis ulasan singkat (opsional)…"></textarea>
+      <div class="ulasan__act"><button class="btn btn--ghost-d" id="dUlasanSimpan" type="button">Simpan ulasan</button><span id="dUlasanInfo" aria-live="polite"></span></div>
+      <div class="detail__cta">
+        <button class="btn btn--maroon" id="dBaca">Mulai Membaca</button>
+        <button class="btn btn--ghost-d" id="dPustaka">+ Perpustakaan</button>
+        <button class="btn btn--ghost-d" id="dBagikan" type="button">Bagikan</button>
+      </div>
+      <section class="dkom" id="dKomentar" aria-label="Komentar pembaca"></section>
+      <label class="daftarrow"><span class="sr">Daftar bacaan</span><select id="dDaftar" aria-label="Tambah ke daftar bacaan"></select></label>
+    </div>
+  </div>
+</dialog>
+
+<!-- PAKET (Tamu / Gratis / Premium) -->
+<dialog id="paket" aria-labelledby="paketJudul">
+  <div class="profil__box paket__box">
+    <button class="close" id="paketTutup" aria-label="Tutup paket"><svg class="ik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <h2 id="paketJudul">Paket Kisova</h2>
+    <p class="paket__sub">Bandingkan cara membaca yang paling cocok untukmu.</p>
+    <div class="paket__grid" id="paketIsi"></div>
+  </div>
+</dialog>
+
+<!-- PEMBAYARAN PREMIUM (simulasi) -->
+<dialog id="bayar" aria-labelledby="bayarJudul">
+  <div class="profil__box bayar__box">
+    <button class="close" id="bayarTutup" aria-label="Tutup pembayaran"><svg class="ik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <h2 id="bayarJudul">Pembayaran Premium</h2>
+    <div id="bayarIsi"></div>
+  </div>
+</dialog>
+
+<!-- PROFIL -->
+<dialog id="profil" aria-labelledby="pNama">
+  <div class="profil__box">
+    <button class="close" id="pTutup" aria-label="Tutup profil"><svg class="ik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+
+    <!-- Panel masuk / daftar (tampil jika belum login) -->
+    <div id="pAuth" hidden>
+      <div class="atabs" role="tablist" aria-label="Masuk atau daftar">
+        <button class="tab" data-m="masuk" type="button" aria-selected="true">Masuk</button>
+        <button class="tab" data-m="daftar" type="button" aria-selected="false">Daftar</button>
+      </div>
+      <h2 class="auth__h">Masuk ke Kisova</h2>
+      <div id="authForm"></div>
+    </div>
+
+    <!-- Panel akun (tampil jika sudah login) -->
+    <div id="pAkun" hidden>
+      <div class="profil__head">
+        <div class="avatar" id="pAvatar"></div>
+        <div>
+          <h2 id="pNama"></h2>
+          <p class="profil__bio" id="pBio"></p>
+          <p class="profil__sejak" id="pSejak"></p>
+          <button class="pm-link" id="pPaket" type="button">Coba Premium</button>
+        </div>
+      </div>
+      <div class="stats" id="pStats"></div>
+      <div class="ptabs" role="tablist" aria-label="Isi profil">
+        <button class="tab" data-t="riwayat" type="button" aria-selected="true">Riwayat baca</button>
+        <button class="tab" data-t="ulasan" type="button" aria-selected="false">Ulasanku</button>
+        <button class="tab" data-t="tanda" type="button" aria-selected="false">Penanda</button>
+        <button class="tab" data-t="cadangan" type="button" aria-selected="false">Cadangan</button>
+        <button class="tab" data-t="ikuti" type="button" aria-selected="false">Mengikuti</button>
+        <button class="tab" data-t="notif" type="button" aria-selected="false">Notifikasi</button>
+        <button class="tab" data-t="ubah" type="button" aria-selected="false">Ubah profil</button>
+      </div>
+      <div id="pIsi"></div>
+      <button class="btn btn--ghost-d" id="pKeluar" type="button">Keluar</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- HALAMAN PENULIS -->
+<dialog id="penulis" aria-labelledby="peNama">
+  <div class="profil__box">
+    <button class="close" id="peTutup" aria-label="Tutup"><svg class="ik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="profil__head">
+      <div class="avatar" id="peAvatar"></div>
+      <div>
+        <h2 id="peNama"></h2>
+        <p class="profil__bio" id="peInfo"></p>
+        <button class="btn btn--maroon" id="peIkuti" type="button">+ Ikuti</button>
+      </div>
+    </div>
+    <h3 class="pe__h">Karya</h3>
+    <div class="grid pe__grid" id="peKarya"></div>
+  </div>
+</dialog>
+
+<!-- RUANG MENULIS -->
+<dialog id="tulis" aria-label="Ruang menulis">
+  <div class="profil__box tulis__box">
+    <button class="close" id="tTutup" aria-label="Tutup ruang menulis"><svg class="ik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div id="tIsi"></div>
+  </div>
+</dialog>
+
+<!-- RUANG BACA -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rJudul" hidden>
+  <div class="reader__bar">
+    <button class="icon-btn" id="rTutup" aria-label="Kembali"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="reader__title"><strong id="rJudul"></strong><span id="rBab"></span></div>
+    <div class="reader__tools">
+      <button class="icon-btn" id="rDaftar" aria-label="Daftar bab" title="Daftar bab"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+      <button class="icon-btn txt" id="rLaju" aria-label="Kecepatan suara" title="Kecepatan suara" hidden>1×</button>
+      <button class="icon-btn" id="rDengar" aria-label="Dengarkan bab ini" aria-pressed="false" title="Dengarkan bab ini"><svg class="ik" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></button>
+      <button class="icon-btn" id="rDengarOpsi" aria-label="Opsi mode dengarkan" aria-expanded="false" title="Opsi dengarkan" hidden><svg class="ik" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+      <button class="icon-btn" id="rTanda" aria-label="Pasang penanda di bab ini" aria-pressed="false" title="Penanda bab"><svg class="ik" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+      <button class="icon-btn txt" id="rAtur" aria-label="Pengaturan tampilan" aria-expanded="false" title="Pengaturan tampilan">Aa</button>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress__bar" id="rProgres"></div></div>
+  </div>
+  <article class="reader__page" id="rIsi" tabindex="-1"></article>
+  <section class="komentar" id="rKomentar" aria-label="Komentar"></section>
+  <div class="reader__nav">
+    <button class="btn btn--ghost-d" id="rPrev">← Bab sebelumnya</button>
+    <span id="rPos" aria-live="polite"></span>
+    <button class="btn btn--maroon" id="rNext">Bab berikutnya →</button>
+  </div>
+  <aside class="rpara" id="rPara" hidden aria-label="Komentar paragraf">
+    <div class="rpara__head"><strong>Komentar paragraf</strong><button class="icon-btn" id="rParaTutup" aria-label="Tutup komentar paragraf"><svg class="ik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <blockquote id="rParaKutip"></blockquote>
+    <div id="rParaIsi"></div>
+  </aside>
+  <aside class="rpanel" id="rPanel" hidden aria-label="Pengaturan tampilan">
+    <label class="rrow">Huruf
+      <select class="fontsel" id="rFont" aria-label="Pilih jenis huruf">
+        <option>Crimson Pro</option><option>Cormorant Garamond</option><option>EB Garamond</option><option>Libre Baskerville</option><option>Quicksand</option><option>DM Sans</option><option value="Lora">Lora · Premium</option><option value="Merriweather">Merriweather · Premium</option><option value="Playfair Display">Playfair Display · Premium</option><option value="Literata">Literata · Premium</option>
+      </select>
+    </label>
+    <div class="rrow">Ukuran <span><button class="icon-btn txt" id="rKecil" aria-label="Perkecil huruf">A−</button> <button class="icon-btn txt" id="rBesar" aria-label="Perbesar huruf">A+</button></span></div>
+    <label class="rrow">Jarak baris <input type="range" id="rJarak" min="1.4" max="2.3" step="0.1"></label>
+    <label class="rrow">Lebar teks <input type="range" id="rLebar" min="480" max="860" step="20"></label>
+    <div class="rrow">Tema
+      <div class="modes" role="group" aria-label="Tema baca">
+        <button data-mode="terang" aria-label="Terang" title="Terang" class="m m--terang"></button>
+        <button data-mode="sepia" aria-label="Sepia" title="Sepia" class="m m--sepia"></button>
+        <button data-mode="gelap" aria-label="Gelap" title="Gelap" class="m m--gelap"></button>
+        <button data-mode="senja" aria-label="Senja (Premium)" title="Senja · Premium" class="m m--senja m--pm"></button>
+        <button data-mode="hutan" aria-label="Hutan (Premium)" title="Hutan · Premium" class="m m--hutan m--pm"></button>
+        <button data-mode="samudra" aria-label="Samudra (Premium)" title="Samudra · Premium" class="m m--samudra m--pm"></button>
+      </div>
+    </div>
+  </aside>
+  <aside class="rpanel dgpanel" id="dgPanel" hidden aria-label="Opsi mode dengarkan"></aside>
+  <aside class="rtoc" id="rToc" hidden aria-label="Daftar bab">
+    <div class="rtoc__head"><strong>Daftar Bab</strong><button class="icon-btn" id="rTocTutup" aria-label="Tutup daftar bab"><svg class="ik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <ol id="rTocList"></ol>
+  </aside>
+
+</div>
+
+
+<nav class="bottomnav" aria-label="Navigasi cepat">
+  <a href="#beranda" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></a>
+  <a href="#rekomendasi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Populer</span></a>
+  <a href="#genre"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Jelajah</span></a>
+  <a href="#perpustakaan"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 6l4 1-3 13-4-1z"/></svg><span>Pustaka</span></a>
+  <a href="#pribadi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span>Kisahku</span></a>
+  <a href="#profil" id="navProfil"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profil</span></a>
+</nav>
+
+<div class="toast" id="toast" popover="manual" role="status" aria-live="polite"></div>
+<script src="script.js?v=14"></script>
+</body>
+</html>
